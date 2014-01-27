@@ -8,14 +8,9 @@ Inside imcjava folder
 
 * ant lsf2llf
 
-Untar log files to get LSF. Assuming Data.lsf.gz,
-
-* cd _PATH-TO-LOG_
-* gunzip Data.lsf.gz
-
 Convert LSF to LLF files
 
-* Run lsf2llf in log folder
+* Run lsf2llf inside log folder
  
 ## 2 - Using jar
 
