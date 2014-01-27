@@ -1,1 +1,1 @@
-Welcome to the imcjava wiki!
+1. [[Installing Prerequisites]]
