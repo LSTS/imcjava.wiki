@@ -1,6 +1,6 @@
 # Procedure
 
-To view and edit LSTS log files (usually Data.lsf.gz) in MATLAB, you need to convert the data into a human-readable log format (LLF). Please contact LSTS to request a script that allows loading LLF files into MATLAB structures.
+To view and edit LSTS log files in MATLAB, you need to convert the data into a human-readable log format (LLF). Please contact LSTS to request a script that allows loading LLF files into MATLAB structures.
 
 ## 1 - Building binary
 
