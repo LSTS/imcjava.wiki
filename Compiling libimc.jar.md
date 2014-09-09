@@ -19,7 +19,7 @@ cd imcjava; ant
 * You will be prompted to enter the path to the IMC protocol git repository, hit ENTER to use the default "../imc".
 
 # Advanced
-* You can alternatively pass the path to the IMC definition in the command line when calling ant:
+* You can alternatively pass the path to the IMC definition in the command line when calling ant (and you won't then be prompted to do so during compilation):
 ```sh
 cd imcjava; ant -Dimc.dir=../imc
 ```
