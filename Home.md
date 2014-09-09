@@ -1,2 +1,3 @@
-1. [[Installing Prerequisites]]
-2. [[Open LSTS Logs in MATLAB]]
+1. [[Compiling libimc.jar]]
+2. [[Installing Prerequisites]]
+3. [[Open LSTS Logs in MATLAB]]
