@@ -14,6 +14,6 @@ git clone https://github.com/LSTS/imc.git
 ```
 * Inside the newly created *imcjava/* repository, run ant with default target:
 ```sh
-ant
+cd imcjava; ant
 ```
 * You will be prompted to enter the path to the IMC protocol git repository, hit ENTER.
