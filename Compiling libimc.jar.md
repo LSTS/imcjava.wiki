@@ -17,7 +17,8 @@ git clone https://github.com/LSTS/imc.git
 cd imcjava; ant
 ```
 * You will be prompted to enter the path to the IMC protocol git repository, hit ENTER to use the default "../imc".
-* Optionally, you can pass the path to the IMC definition in the command line when calling ant:
+
+* Alternatively, you can pass the path to the IMC definition in the command line when calling ant:
 ```sh
 cd imcjava; ant -Dimc.dir=../imc
 ```
