@@ -9,6 +9,12 @@ IMC Shell is a simple program that allows you to listen and send IMC messages fr
 * For running you need a Java Runtime Environment 1.7+ (JRE). 
 * The file **ImcShell.jar** is an executable Java ARchive (jar). To run it just type `java -jar path/to/ImcShell.jar`.
 
+### Getting Help
+While running you can access a list of available commands by using the command `?list`. Also you can get details about a specific command by using the command `?help`. To give an example, if you would like to know the arguments and description of the command **bind**, you would type:
+```
+?> ?help bind
+```
+
 ### Creating Messages
 When you start the shell you are given a clean environment with no messages stored. In order to add messages to your environment (for later composing other messages or sending them to the network) you should use the command **create**. Examples:
 
@@ -29,6 +35,11 @@ You can also initialize messages by specifying valid (Java Script) expressions (
 After creation messages can still be changed by using the command **change**. To change the field _lat_ of a message named _m1_ you could use:
 ```
 ?> change m1 lat=0.712399
+```
+### Copying Messages
+You can replicate messages in the environment simply using the command **copy**. The following command will replicate an existing message (named _m1_) into a new message named _newMsg_:
+```
+?> copy m1 newMsg
 ```
 ### Accessing the environment
 When you create messages or you receive messages from the network these will get stored in the shell's environment. In order to access the current environment you can use the commands **env** and **print**.
