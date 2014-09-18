@@ -143,7 +143,7 @@ create t1 PlanTransition source_man="g1" dest_man="g2" conditions="maneuverIsDon
 create t2 PlanTransition source_man="g2" dest_man="g1" conditions="maneuverIsDone"
 
 # Create the plan specification by passing the maneuvers and transitions created
-create spec PlanSpecification maneuvers=[p1,p2] transitions=[t1,t2] start_man_id=g1 plan_id=cyclic_apdl
+create spec PlanSpecification maneuvers=[p1,p2] transitions=[t1,t2] start_man_id="g1" plan_id="cyclic_apdl"
 
 # Create a PlanDB message to command the vehicle to load the plan
 create pdb PlanDB type=REQUEST op=SET request_id=1 plan_id="cyclic_apdl" arg=spec
