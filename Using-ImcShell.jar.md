@@ -79,3 +79,8 @@ Moreover if you previously received an Announce message from the system you want
 ```
 
 ### Listening for Messages
+In order to activate IMC peer discovery and start receiving messages from the network, you must use the command **bind**. This command takes as sole argument the port you want to use for receiving messages. Example:
+```
+?> bind 6016
+```
+Afterwards, all received messages will be added to the local environment with the name _<source>.<type>_.
