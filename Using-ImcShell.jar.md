@@ -25,7 +25,33 @@ You can also initialize messages by specifying valid (Java Script) expressions (
 ```
 ?> create state EstimatedState lat=`3.1458+java.lang.Math.toRadians(41)`
 ```
-
-### Using the environment
+### Changing Messages
+After creation messages can still be changed by using the command **change**. To change the field _lat_ of a message named _m1_ you could use:
+```
+?> change m1 lat=0.712399
+```
+### Accessing the environment
 When you create messages or you receive messages from the network these will get stored in the shell's environment. In order to access the current environment you can use the commands **env** and **print**.
+Printing all the currently available messages (in the environment):
+```
+?> env
+```
+Getting the value of a message named _pc_ in the environment:
+```
+?> print pc
+```
+Getting the value of a field of a message in the environment:
+```
+?> print pc/arg
+```
+Getting the value of a field of a field of a message in the environment:
+```
+?> print pc/arg/lat
+```
+You can also use the environment when creating or changing messages like in the following (assuming there is a message named _go1_ with a field _lat_ in the environment):
+```
+?> create go2 Goto lat=`${go1/lat}+0.5`
+```
+
+
 
