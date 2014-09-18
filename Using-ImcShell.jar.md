@@ -83,4 +83,22 @@ In order to activate IMC peer discovery and start receiving messages from the ne
 ```
 ?> bind 6016
 ```
-Afterwards, all received messages will be added to the local environment with the name _<source>.<type>_.
+Afterwards, all received messages will be set in the local environment with a name _\<source\>.\<type\>_ and it can be used in following commands.
+
+### Control Logic
+You can run a stored script (sequence of commands) by using the ([cliche](http://code.google.com/p/cliche/) built-in) command **!run-script**. This command takes as its single argument the filename to be executed:
+```
+?> !runscript SendAbort.ish
+```
+Moreover, when running scripts it might be useful to pause for a second or two. For that you can use the command **sleep** that takes as argument the number of seconds to sleep:
+```
+?> sleep 10
+```
+If you want to do a sequence of commands a number of times, you can use the command **loop**. Example:
+```
+?> loop 10 "sleep 1; print lauv-xplore-1.EstimatedState"
+```
+Finally, if you want to loop _forever_ you can loop 0 (zero) number of times. The following script will forever print the latest EstimatedState received from the system named _lauv-xplore-1_:
+```
+?> loop 0 "sleep 1; print lauv-xplore-1.EstimatedState"
+```
