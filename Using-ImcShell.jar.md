@@ -64,5 +64,18 @@ You can also use the environment when creating or changing messages like in the 
 ?> create go2 Goto lat=`${go1/lat}+0.5`
 ```
 
+### Sending and Receiving Messages
+After a message is created, it can be sent to the network via UDP using the command **send**. If you know the port and hostname of the destination you can use the following command to send an existing _pc_ message:
+```
+?> send localhost 6002 pc
+```
+You can also specify an IP address instead of the host name:
+```
+?> send 127.0.0.1 6002 pc
+```
+Moreover if you previously received an Announce message from the system you want to send the message to, you can send to it directly (you must have activated discovery as described in the following section):
+```
+?> send lauv-xtreme-2 pc
+```
 
-
+### Listening for Messages
