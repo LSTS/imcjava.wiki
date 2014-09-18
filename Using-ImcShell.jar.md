@@ -103,7 +103,7 @@ Finally, if you want to loop _forever_ you can loop 0 (zero) number of times. Th
 ?> loop 0 "sleep 1; print lauv-xplore-1.EstimatedState"
 ```
 ### Putting it all together
-The following script can be used to set initialize a vehicle simulator (initial GpsFix) and send it a simple plan:
+The following script can be used to initialize a vehicle simulator (send initial GpsFix) and command it a quick plan:
 ```sh
 # Create an empty LBL configuration
 create lblConfig LblConfig
@@ -125,5 +125,34 @@ sleep 3
 # Create a quick plan which consists of a single maneuver and command it to the vehicle
 create go1 Goto lat=`41.185*(Math.PI/180)` lon=`-8.705*(Math.PI/180)` z=2 z_units=DEPTH speed=1.2
 create pc PlanControl arg=go1 type=REQUEST op=START flags=0
+send localhost 6002 pc
+```
+
+The following script can be used to define, send to the vehicle and command execution of a cyclic plan:
+```sh
+# Create 2 Goto maneuvers
+create g1 Goto lat=`41.185*(Math.PI/180)` lon=`-8.705*(Math.PI/180)` z=2 z_units=DEPTH speed=1.2
+create g2 Goto lat=`41.184*(Math.PI/180)` lon=`-8.706*(Math.PI/180)` z=2 z_units=DEPTH speed=1.2
+
+# Create a wrapping PlanManeuver message for each of the maneuvers
+create p1 PlanManeuver maneuver_id="g1" data=g1
+create p2 PlanManeuver maneuver_id="g2" data=g2
+
+# Create two transitions (resulting in a cyclic plan)
+create t1 PlanTransition source_man="g1" dest_man="g2" conditions="maneuverIsDone"
+create t2 PlanTransition source_man="g2" dest_man="g1" conditions="maneuverIsDone"
+
+# Create the plan specification by passing the maneuvers and transitions created
+create spec PlanSpecification maneuvers=[p1,p2] transitions=[t1,t2] start_man_id=g1 plan_id=cyclic_apdl
+
+# Create a PlanDB message to command the vehicle to load the plan
+create pdb PlanDB type=REQUEST op=SET request_id=1 plan_id="cyclic_apdl" arg=spec
+send localhost 6002 pdb
+
+# Wait for 1 second
+sleep 1
+
+# Request execution of the sent plan
+create pc PlanControl type=REQUEST op=START flags=0 plan_id="cyclic_apdl"
 send localhost 6002 pc
 ```
