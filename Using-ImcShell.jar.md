@@ -102,3 +102,21 @@ Finally, if you want to loop _forever_ you can loop 0 (zero) number of times. Th
 ```
 ?> loop 0 "sleep 1; print lauv-xplore-1.EstimatedState"
 ```
+### Putting it all together
+The following script can be used to set initialize a vehicle simulator (initial GpsFix) and send it a simple plan:
+```
+create lblConfig LblConfig
+send localhost 6002 lblConfig
+create gps GpsFix validity=0xFFFF type=MANUAL_INPUT height=0 satellites=4 hdop=1 vdop=1 hacc=2 vacc=2
+change gps "utc_year=`new Date().getUTCFullYear()`"
+change gps "utc_month=`new Date().getUTCMonth()+1`"
+change gps "utc_day=`new Date().getUTCDate()`"
+change gps "utc_time=`new Date().getUTCHours()*3600+new Date().getUTCMinutes()*60+new Date().getUTCSeconds()`"
+change gps "lat=`41.185 * (Math.PI / 180)`"
+change gps "lon=`-8.706 * (Math.PI / 180)`"
+send localhost 6002 gps
+sleep 3
+create go1 Goto lat=`41.185*(Math.PI/180)` lon=`-8.705*(Math.PI/180)` z=2 z_units=DEPTH speed=1.2
+create pc PlanControl arg=go1 type=REQUEST op=START flags=0
+send localhost 6002 pc
+```
