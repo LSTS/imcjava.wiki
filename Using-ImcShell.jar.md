@@ -105,6 +105,8 @@ Finally, if you want to loop _forever_ you can loop 0 (zero) number of times. Th
 ### Putting it all together
 The following script can be used to initialize a vehicle simulator (send initial GpsFix) and command it a quick plan:
 ```sh
+#!/usr/bin/imcshell
+
 # Create an empty LBL configuration
 create lblConfig LblConfig
 send localhost 6002 lblConfig
@@ -126,10 +128,14 @@ sleep 3
 create go1 Goto lat=`41.185*(Math.PI/180)` lon=`-8.705*(Math.PI/180)` z=2 z_units=DEPTH speed=1.2
 create pc PlanControl arg=go1 type=REQUEST op=START flags=0
 send localhost 6002 pc
+
+exit
 ```
 
 The following script can be used to define, send to the vehicle and command execution of a cyclic plan:
 ```sh
+#!/usr/bin/imcshell
+
 # Create 2 Goto maneuvers
 create g1 Goto lat=`41.185*(Math.PI/180)` lon=`-8.705*(Math.PI/180)` z=2 z_units=DEPTH speed=1.2
 create g2 Goto lat=`41.184*(Math.PI/180)` lon=`-8.706*(Math.PI/180)` z=2 z_units=DEPTH speed=1.2
@@ -155,4 +161,6 @@ sleep 1
 # Request execution of the sent plan
 create pc PlanControl type=REQUEST op=START flags=0 plan_id="cyclic_apdl"
 send localhost 6002 pc
+
+exit
 ```
