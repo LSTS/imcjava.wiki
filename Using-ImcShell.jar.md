@@ -102,6 +102,18 @@ Finally, if you want to loop _forever_ you can loop 0 (zero) number of times. Th
 ```sh
 ?> loop 0 "sleep 1; print lauv-xplore-1.EstimatedState"
 ```
+### Non-interactive mode
+You can also execute a script file by passing it as an argument as follows (**/path/to need** to be changed obviously):
+```sh
+java -jar path/to/ImcShell.jar /path/to/script
+```
+Moreover in order to be able to execute any scripts you could also create an executable file in /usr/bin/imcshell with the contents:
+```sh
+#!/bin/sh
+java -jar path/to/ImcShell.jar $@
+```
+Afterwards you can just add (in the beginning) the line `#!/usr/bin/imcshell` in order for your script to be interpreted by ImcShell.
+
 ### Putting it all together
 The following script can be used to initialize a vehicle simulator (send initial GpsFix) and command it a quick plan:
 ```sh
@@ -128,8 +140,6 @@ sleep 3
 create go1 Goto lat=`41.185*(Math.PI/180)` lon=`-8.705*(Math.PI/180)` z=2 z_units=DEPTH speed=1.2
 create pc PlanControl arg=go1 type=REQUEST op=START flags=0
 send localhost 6002 pc
-
-exit
 ```
 
 The following script can be used to define, send to the vehicle and command execution of a cyclic plan:
@@ -161,6 +171,4 @@ sleep 1
 # Request execution of the sent plan
 create pc PlanControl type=REQUEST op=START flags=0 plan_id="cyclic_apdl"
 send localhost 6002 pc
-
-exit
 ```
