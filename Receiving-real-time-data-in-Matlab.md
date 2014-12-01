@@ -12,6 +12,15 @@ import pt.lsts.imc.net.*
 ```
 
 ## Using IMCProtocol to interact with a network of vehicles
+You can now start using IMC from Matlab by creating an instance of an IMCProtocol java object:
+```matlab
+imc = IMCProtocol()
+```
+This will result in the creation of a new IMC node in the network that will discover other systems and connect to them.
+In order to list connected systems, you can type:
+```matlab
+imc.systems()
+```
 
 
 
