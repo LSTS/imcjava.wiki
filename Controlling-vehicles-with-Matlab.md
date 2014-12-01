@@ -14,3 +14,13 @@ Now, you can connect to a vehicle named _'lauv-xtreme-2'_ by using the following
 myVehicle = ControlLink.acquire('lauv-xtreme-2', 30000)
 ```
 Where, _30000_ is the amount of time (in milliseconds) to wait for the vehicle to become visible.
+If no exception is thrown, this means that the vehicle started executing a special behavior which will make it accept waypoint commands only from your Matlab application.
+You can query the current vehicle position by using the command:
+```matlab
+pos = myVehicle.getPosition()
+```
+Also, you can command the vehicle to go to a different location by sending it the desired coordinates:
+```matlab
+myVehicle.guide(41.02343, -8.242333, 4)
+```
+Bear in mind that you shoud provide the WGS84 coordinates of the desired location plus a desired depth or altitude from the ground/bottom (negative value). In the previous expression, _41.02343_ is the desired latitude, _-8.242333_ is the desired longitude and _4_ is the desired depth.
