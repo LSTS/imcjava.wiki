@@ -25,10 +25,21 @@ When you are done, you can stop the IMC protocol in Matlab by calling the method
 ```matlab
 imc.stop()
 ```
-### Receiving data
+### Accessing received data
 You can access the data received from any system by means of querying its state. For instance, in order to get the last received message of type **EstimatedState** produced by **lauv-xtreme-2** vehicles, you can type:
 ```matlab
 estate = imc.state('lauv-xtreme-2').get('EstimatedState')
+```
+All received messages are Java objects from which you can retrieve specific field values as follows:
+```matlab
+x = imc.state('lauv-xtreme-2').get('EstimatedState').getX()
+y = imc.state('lauv-xtreme-2').get('EstimatedState').getY()
+```
+
+### Waiting for messages to arrive
+Alternativaly you can wait for the next message of certain type to arrive by polling for some time (in milliseconds) as follows:
+```matlab
+nextState = imc.state('lauv-xtreme-2').poll('EstimatedState', 1000)
 ```
 
 
