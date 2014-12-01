@@ -21,6 +21,11 @@ In order to list connected systems, you can type:
 ```matlab
 imc.systems()
 ```
+When you are done, you can stop the IMC protocol in Matlab by calling the method **stop()**:
+```matlab
+imc.stop()
+```
+
 
 
 
