@@ -5,5 +5,6 @@
 # Usage
 1. [[Receiving real-time data in Matlab]]
 1. [[Sending IMC messages with Matlab]]
+1. [[Controlling vehicles with Matlab]]
 1. [[Sending messages from command line|Using ImcShell.jar]]
 1. [[Open LSTS Logs in MATLAB]]
