@@ -29,8 +29,8 @@ After a vehicle is commanded to go to a waypoint, it will continue going towards
 
 In order to check if the vehicle as arrived at the destination, you can use the following methods:
 ```matlab
-myVehicle.arrivedZ()  // has the vehicle arrived at the desired depth/altitude?
-myVehicle.arrivedXY() // has the vehicle arrived at the desired horizontal location?
-myVehicle.arrived()   // has the vehicle arrived at the desired location (both XY and Z)?
+myVehicle.arrivedZ()  % has the vehicle arrived at the desired depth/altitude?
+myVehicle.arrivedXY() % has the vehicle arrived at the desired horizontal location?
+myVehicle.arrived()   % has the vehicle arrived at the desired location (both XY and Z)?
 ```
 
