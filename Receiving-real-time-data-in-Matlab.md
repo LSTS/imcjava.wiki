@@ -2,4 +2,5 @@ IMCJava is a Java library than can be used by any Java application (Android incl
 
 ## Importing the IMCJava library in Matlab
 From Matlab you can import the file **libimc.jar** by entering the following command:
-    javaaddpath('/path/to/libimc.jar')
+    `javaaddpath('/path/to/libimc.jar')`
+
