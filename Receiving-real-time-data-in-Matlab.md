@@ -17,13 +17,18 @@ You can now start using IMC from Matlab by creating an instance of an IMCProtoco
 imc = IMCProtocol()
 ```
 This will result in the creation of a new IMC node in the network that will discover other systems and connect to them.
-In order to list connected systems, you can type:
+In order to list the names of the connected systems, you can type:
 ```matlab
 imc.systems()
 ```
 When you are done, you can stop the IMC protocol in Matlab by calling the method **stop()**:
 ```matlab
 imc.stop()
+```
+### Receiving data
+You can access the data received from any system by means of querying its state. For instance, in order to get the last received message of type **EstimatedState** produced by **lauv-xtreme-2** vehicles, you can type:
+```matlab
+estate = imc.state('lauv-xtreme-2').get('EstimatedState')
 ```
 
 
