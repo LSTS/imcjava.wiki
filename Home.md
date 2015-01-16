@@ -9,5 +9,6 @@
 1. [[Sending messages from command line|Using ImcShell.jar]]
 1. [[Open LSTS Logs in MATLAB]]
 
-# Documentation
-* You can access generated Java documentation from [here](https://drone.io/github.com/LSTS/imcjava/files/dist/doc.zip).
+# Continuous Integration / Downloads
+* Latest build available [here](https://drone.io/github.com/LSTS/imcjava/files/dist/libimc.jar).
+* Javadoc archive available [here](https://drone.io/github.com/LSTS/imcjava/files/dist/doc.zip).
