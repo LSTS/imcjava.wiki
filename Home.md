@@ -3,6 +3,7 @@
 1. [[Compiling libimc.jar]]
 
 # Usage
+1. [[IMC Scripting with IMCJava and Groovy]]
 1. [[Receiving real-time data in Matlab]]
 1. [[Sending IMC messages with Matlab]]
 1. [[Controlling vehicles with Matlab]]
