@@ -28,3 +28,10 @@ cd imcjava; ant -Dimc.dir=../imc
 java -jar dist/libimc.jar | less
 ```
 
+# Updating Neptus IMC definitions
+
+Neptus depends on IMCJava for IMC communications. If you wish to use the newly generated definitions in Neptus, you must also update libimc.jar in Neptus project:
+```sh
+cp dist/libimc.jar $NEPTUS_HOME/lib/libimc.jar
+```
+
